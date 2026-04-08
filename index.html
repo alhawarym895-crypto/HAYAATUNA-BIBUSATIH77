@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>حياتنا ببساطة – VIP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', 'Cairo', 'Segoe UI', sans-serif;
+            background: linear-gradient(145deg, #d1fae5 0%, #a7f3d0 50%, #cffafe 100%);
+            background-attachment: fixed;
+            direction: rtl;
+            color: #064e3b;
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark-mode {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: #e2e8f0;
+        }
+        body.dark-mode .navbar, body.dark-mode .hero, body.dark-mode .feature-card,
+        body.dark-mode .life-quotes-section, body.dark-mode .custom-links-section,
+        body.dark-mode .admin-section, body.dark-mode .contact-section,
+        body.dark-mode .long-text-section {
+            background: rgba(30, 41, 59, 0.9);
+            color: #e2e8f0;
+            border-color: #fbbf24;
+        }
+        body.dark-mode .quote-card, body.dark-mode .admin-panel,
+        body.dark-mode .stat-card-admin, body.dark-mode .media-card {
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+        .bg-blob { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.5; animation: floatBlob 20s infinite ease-in-out; }
+        .blob1 { width: 350px; height: 350px; background: #14b8a6; top: 10%; left: -100px; }
+        .blob2 { width: 450px; height: 450px; background: #06b6d4; bottom: 0; right: -150px; animation-delay: -5s; }
+        .blob3 { width: 280px; height: 280px; background: #2dd4bf; top: 50%; left: 30%; animation-delay: -10s; }
+        @keyframes floatBlob { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(30px,-50px) scale(1.1);} }
+        .navbar {
+            background: rgba(255,255,255,0.8); backdrop-filter: blur(12px); border-radius: 60px;
+            margin: 20px 30px; padding: 12px 25px; display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 15px; border: 1px solid rgba(20,184,166,0.3);
+            position: relative; z-index: 10;
+        }
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo {
+            font-size: 26px; font-weight: 800;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+        .tiktok-link { background: #000; color: white; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; transition: 0.3s; }
+        .settings-gear { background: #3b82f6; color: white; width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; font-size: 20px; }
+        .settings-gear:hover { transform: rotate(90deg); background: #2563eb; }
+        .nav-links { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+        .nav-links a { text-decoration: none; color: #115e59; font-weight: 600; padding: 8px 20px; border-radius: 40px; transition: 0.3s; font-size: 14px; }
+        body.dark-mode .nav-links a { color: #e2e8f0; }
+        .nav-links a:hover { background: #14b8a6; color: white; transform: translateY(-2px); }
+        .admin-btn { background: linear-gradient(135deg, #0f766e, #06b6d4); color: white !important; box-shadow: 0 4px 12px rgba(15,118,110,0.3); }
+        .settings-panel {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: white; padding: 30px; border-radius: 30px; z-index: 2000;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3); text-align: center; width: 90%; max-width: 400px;
+            display: none; direction: rtl;
+        }
+        body.dark-mode .settings-panel { background: #1e293b; color: white; }
+        .settings-panel h3 { margin-bottom: 20px; color: #f59e0b; }
+        .settings-panel button { margin: 10px; padding: 10px 20px; border-radius: 40px; border: none; cursor: pointer; }
+        .font-control { display: flex; justify-content: center; gap: 15px; margin: 20px 0; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1999; display: none; }
+        .container { position: relative; z-index: 2; max-width: 1300px; margin: 20px auto 0; padding: 20px; }
+        .hero { text-align: center; padding: 60px 20px; background: rgba(255,255,255,0.7); backdrop-filter: blur(12px); border-radius: 60px; margin-bottom: 50px; border: 1px solid rgba(20,184,166,0.4); }
+        .hero h1 { font-size: 52px; background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 15px; font-weight: 800; }
+        .category-buttons { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+        .cat-btn { background: #0f766e; color: white; border: none; padding: 10px 25px; border-radius: 40px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .cat-btn.active { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
+        .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; margin-top: 20px; }
+        .media-card { background: white; border-radius: 25px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s; position: relative; }
+        .media-preview { width: 100%; height: 180px; object-fit: cover; }
+        .media-text-overlay { position: absolute; bottom: 60px; left: 0; right: 0; background: rgba(0,0,0,0.6); color: white; padding: 8px; text-align: center; font-size: 14px; }
+        .media-info { padding: 15px; }
+        .delete-media { background: #f43f5e; color: white; border: none; padding: 8px; width: 100%; border-radius: 12px; cursor: pointer; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 50px; }
+        .feature-card { background: rgba(255,255,255,0.85); backdrop-filter: blur(8px); border-radius: 40px; padding: 35px 20px; text-align: center; cursor: pointer; transition: 0.4s; }
+        .feature-icon { width: 80px; height: 80px; background: #0f766e; border-radius: 30px; display: flex; margin: 0 auto 20px; align-items: center; justify-content: center; font-size: 35px; color: white; }
+        .life-quotes-section, .custom-links-section, .admin-section, .contact-section, .long-text-section { background: rgba(255,255,255,0.85); border-radius: 40px; padding: 30px; margin-bottom: 40px; }
+        .quote-card { background: white; border-radius: 30px; padding: 20px; text-align: center; border-right: 5px solid #fbbf24; margin-bottom: 15px; }
+        .admin-panel { display: none; padding: 20px; max-width: 1400px; margin: 20px auto; background: rgba(255,255,255,0.95); border-radius: 40px; }
+        .upload-area { border: 2px dashed #14b8a6; border-radius: 30px; padding: 30px; text-align: center; cursor: pointer; margin: 15px 0; }
+        .btn-primary, .btn-delete { padding: 10px 20px; border-radius: 40px; border: none; font-weight: bold; cursor: pointer; }
+        .btn-primary { background: #0f766e; color: white; }
+        .btn-delete { background: #f43f5e; color: white; }
+        .footer { text-align: center; padding: 30px; margin-top: 40px; }
+        @media (max-width: 768px) { .hero h1 { font-size: 32px; } .navbar { margin: 15px; } }
+    </style>
+</head>
+<body>
+<div class="bg-blob"><div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div></div>
+
+<div class="navbar">
+    <div class="logo-area">
+        <div class="logo" onclick="navigateTo('home')"><i class="fas fa-leaf"></i> حياتنا ببساطة</div>
+        <a href="https://vm.tiktok.com/ZS98oe6rGKyRs-9Vg9p/" target="_blank" class="tiktok-link"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <div class="nav-links">
+        <a onclick="navigateTo('home')">الرئيسية</a>
+        <a onclick="navigateTo('about')">عن البساطة</a>
+        <a onclick="navigateTo('why')">لماذا هذا الموقع؟</a>
+        <a onclick="navigateTo('contact')">تواصل</a>
+        <div class="settings-gear" id="settingsGear"><i class="fas fa-cog"></i></div>
+        <a class="admin-btn" onclick="showAdminLogin()"><i class="fas fa-crown"></i> التحكم</a>
+    </div>
+</div>
+
+<div class="overlay" id="settingsOverlay"></div>
+<div class="settings-panel" id="settingsPanel">
+    <h3><i class="fas fa-sliders-h"></i> الإعدادات</h3>
+    <button id="darkModeToggle"><i class="fas fa-moon"></i> الوضع الداكن</button>
+    <div class="font-control"><button id="fontMinus">أصغر</button><button id="fontPlus">أكبر</button></div>
+    <button onclick="closeSettings()">إغلاق</button>
+</div>
+
+<!-- الصفحة الرئيسية -->
+<div id="homePage" class="page active">
+    <div class="container">
+        <div class="hero"><h1>✨ حياتنا ببساطة ✨</h1><p>الحياة الجميلة تبدأ عندما نتعلم كيف نعيشها ببساطة وهدوء</p></div>
+        <div class="features-grid">
+            <div class="feature-card" onclick="playSoundAndAlert('عيش اليوم بوعي')"><div class="feature-icon"><i class="fas fa-sun"></i></div><h3>عيش اليوم</h3><p>لا تقلق بشأن الغد</p></div>
+            <div class="feature-card" onclick="playSoundAndAlert('تخلص من التعقيد')"><div class="feature-icon"><i class="fas fa-feather"></i></div><h3>تخلص من التعقيد</h3><p>ركز على الأساسيات</p></div>
+            <div class="feature-card" onclick="playSoundAndAlert('اشكر نعمك')"><div class="feature-icon"><i class="fas fa-heart"></i></div><h3>اشكر نعمك</h3><p>الامتنان يزيد السعادة</p></div>
+        </div>
+        <div class="category-buttons">
+            <button class="cat-btn active" data-cat="all">الكل</button>
+            <button class="cat-btn" data-cat="video">🎬 فيديوهات</button>
+            <button class="cat-btn" data-cat="image">🖼 صور</button>
+            <button class="cat-btn" data-cat="music">🎵 موسيقى</button>
+        </div>
+        <div id="mediaGallery" class="media-grid"></div>
+        <div class="tips-section" style="background:linear-gradient(135deg,#0f766e,#06b6d4);border-radius:50px;padding:40px;text-align:center;color:white;margin-bottom:40px;"><h3>نصيحة اليوم</h3><p id="tipsText">"السعادة الحقيقية لا تأتي من كثرة الممتلكات، بل من عمق العلاقات"</p></div>
+        <div class="custom-links-section"><h3>روابط مفيدة</h3><div id="publicLinksContainer" style="display:flex;gap:15px;flex-wrap:wrap;justify-content:center;"></div></div>
+    </div>
+</div>
+
+<!-- صفحة عن البساطة (مختصرة) -->
+<div id="aboutPage" class="page"><div class="container"><div class="hero"><h1>🌿 عن البساطة</h1></div><div class="feature-card"><p>البساطة قوة وتركيز على الجوهر. علاقات أعمق، وقت للعائلة، صفاء ذهني.</p></div></div></div>
+
+<!-- صفحة "لماذا هذا الموقع؟" مع النص الطويل جداً (990+ كلمة) -->
+<div id="whyPage" class="page">
+    <div class="container">
+        <div class="hero"><h1>📖 لماذا هذا الموقع؟</h1><p>990+ سطراً عن الحياة ببساطة ورحلة التحرر من التعقيد</p></div>
+        <div class="long-text-section">
+            <h2 style="color:#f59e0b;">الفصل الأول: ما معنى الحياة البسيطة؟</h2>
+            <p>الحياة البسيطة ليست حرماناً ولا فقراً، بل هي اختيار واعٍ للتركيز على ما يهم حقاً. إنها تحرير النفس من قبضة الرغبات المصطنعة، والانشغال بالتفاصيل غير الضرورية. عندما نبسط حياتنا، نكتشف أن السعادة لا تأتي من امتلاك الكثير، بل من تقدير ما لدينا بالفعل. البساطة هي أن تعيش وفق قيمك الحقيقية، لا وفق ما يمليه عليك المجتمع أو الإعلانات.</p>
+            <p>في عالم يدفعنا باستمرار نحو المزيد – المزيد من المال، المزيد من الممتلكات، المزيد من الإنجازات – تصبح البساطة ثورة صامتة. إنها إعادة تعريف للنجاح: النجاح ليس في أن تصبح أغنى شخص في المقبرة، بل في أن تعيش حياة غنية بالمعنى والسلام الداخلي. البساطة تسمح لنا بالتنفس بعمق، والتوقف عن السباق المحموم، والاستمتاع بالرحلة بدلاً من التركيز على الهدف فقط.</p>
+            <p>لطالما ارتبطت البساطة بالحكماء والفلاسفة عبر العصور. من بوذا إلى الرواقيين، ومن هنري ديفيد ثورو إلى المهاتما غاندي، كلهم تحدثوا عن فضيلة العيش بقناعة وعدم التعلق بالماديات. إنهم لم يدعوا إلى التخلي عن كل شيء، بل إلى التمييز بين الضروري والزائد. الجوع الحقيقي ليس للطعام، بل للحب والانتماء والإحساس بالوجود. هذه هي الاحتياجات التي يجب أن نركز عليها.</p>
+            <p>عندما نعيش ببساطة، نصبح أكثر وعياً باستهلاكنا. نشتري فقط ما نحتاج، نأكل ما يفيد أجسادنا، نرتب منازلنا لتعكس هدوءنا الداخلي. البساطة ليست أسلوب حياة موحداً، إنها رحلة شخصية لكل فرد. قد تعني لك البساطة التخلي عن السيارة الفارهة واستخدام الدراجة، وقد تعني لآخر تقليل ساعات العمل ليقضي وقتاً أطول مع العائلة. المهم هو أن تكون صادقاً مع نفسك.</p>
+            <p>لاحظ العلماء اليوم أن الإفراط في الخيارات يؤدي إلى القلق والشلل التحليلي. عندما يكون أمامنا 50 نوعاً من المربى في السوبرماركت، نصبح أقل قدرة على الاختيار وأقل رضا بعد الاختيار. البساطة تقلل من هذا العبء المعرفي. تقلص عدد القرارات اليومية، مما يوفر طاقتنا الذهنية للأمور المهمة حقاً. هذا هو سبب شعورنا بالراحة عندما ننظف خزانة ملابسنا أو نلغي اشتراكات غير ضرورية.</p>
+            <p>الحياة البسيطة تعني أيضاً تبني مبدأ "الجودة على الكمية". قطعة واحدة عالية الجودة تدوم لسنوات أفضل من عشرة أشياء رخيصة تتحطم سريعاً. هذا ينطبق على الملابس، والأثاث، وحتى العلاقات. علاقة عميقة وحميمية مع عدد قليل من الأصدقاء تغني عن مئات المعارف السطحيين. الوقت هو أثمن ما نملك، والبساطة تمنحنا وقتاً أكثر لنعيشه لا لنضيعه.</p>
+            <p>الكثير منا يعيش في حالة من التشتت الدائم: نفحص هواتفنا كل دقيقتين، نتنقل بين عشرات التطبيقات، نفتح علامات تبويب لا حصر لها في أذهاننا. البساطة الرقمية هي فرع حديث من هذا الفلسفة. إلغاء الإشعارات غير الضرورية، تحديد أوقات لاستخدام وسائل التواصل، تنظيم البريد الإلكتروني، كلها خطوات نحو عقل أكثر هدوءاً. تذكر: أنت لست ملزماً بالرد فوراً على كل رسالة. صحتك النفسية أهم.</p>
+            <p>البساطة المالية هي أيضاً جانب حيوي. العيش بأقل مما تكسب، وتجنب الديون غير الضرورية، والادخار من أجل الحرية وليس من أجل الاستعراض. كثير من الناس يعيشون رواتباً فاخرة لكنهم يظلون فقراء لأن إنفاقهم يعادل دخلهم تماماً. التحرر المالي يبدأ بالرضا بما هو كافٍ، وليس بالسعي وراء المزيد والمزيد. اسأل نفسك: كم يكفيني حقاً؟ ستندهش من أن الإجابة أقل مما تتخيل.</p>
+            <p>في النهاية، الحياة البسيطة هي عودة إلى الفطرة. إنها تذكير بأننا بشر قبل أن نكون مستهلكين، وأن سعادتنا لا تُباع في المتاجر. إنها دعوة لإطفاء التلفزيون والنظر إلى النجوم، لترك الهاتف جانباً والاستماع إلى صوت من نحب، لتذوق طعامنا بدلاً من ابتلاعه، للسير حفاة على العشب والشعور بالأرض تحت أقدامنا. هذه هي الأشياء التي تجعل الحياة ثمينة، وهي مجانية تماماً.</p>
+            
+            <h2 style="color:#f59e0b;">الفصل الثاني: فوائد العيش ببساطة على الصحة النفسية والجسدية</h2>
+            <p>ثبت علمياً أن الفوضى المادية تؤدي إلى الفوضى الذهنية. العيش في بيئة مزدحمة بالأشياء يرفع مستوى هرمون الكورتيزول (هرمون التوتر) في الجسم. عندما نبسط محيطنا، نشعر بالهدوء والتحكم. عملية التنظيم والتخلص من الفائض هي بمثابة تأمل نشط، فهي تمنحنا شعوراً بالإنجاز والوضوح. لا عجب أن شعبيّة "التنظيم مع ماري كوندو" انتشرت كالنار في الهشيم؛ لأن الناس يتوقون إلى هذا الصفاء.</p>
+            <p>القلق المزمن غالباً ما ينبع من الشعور بأن هناك الكثير مما يجب القيام به والكثير مما نملكه. البساطة تقلل من مصادر القلق هذه. عندما يكون لديك أهداف أقل وأكثر وضوحاً، ومسؤوليات محدودة، وتوقعات واقعية، يصبح عقلك أقل ازدحاماً. تبدأ في النوم بشكل أفضل، وتستيقظ وأنت تشعر بالراحة، وتكون أكثر قدرة على التعامل مع التحديات اليومية دون أن تنهار.</p>
+            <p>العلاقة بين البساطة والإدمان على وسائل التواصل الاجتماعي واضحة. منصات مثل فيسبوك وإنستغرام مصممة لإبقائك منشغلاً لأطول فترة ممكنة، عن طريق التمرير اللانهائي والإشعارات المستمرة. البساطة الرقمية تعني تحديد وقت محدد لهذه التطبيقات، أو حتى حذفها تماماً من هاتفك. جرب أن تقضي أسبوعاً بدون وسائل التواصل، وستلاحظ كم أصبحت أكثر حضوراً في حياتك الحقيقية، وكم تحسنت علاقاتك مع من حولك.</p>
+            <p>جسدياً، العيش ببساطة يعني عادات غذائية أفضل. عندما نتخلص من الأطعمة المصنعة والمليئة بالسكر والمواد الحافظة، ونركز على الطعام الطبيعي الكامل، نشعر بطاقة أكبر ونوم أعمق. البساطة تشجع أيضاً على النشاط البدني المدمج في الحياة اليومية: المشي بدلاً من القيادة لمسافات قصيرة، استخدام الدرج بدلاً من المصعد، ممارسة اليوجا أو التأمل في المنزل بدلاً من الاشتراك في صالات رياضية باهظة. هذه التغييرات الصغيرة تتراكم لتصبح نمط حياة صحي مستدام.</p>
+            <p>الاكتئاب غالباً ما يرتبط بالشعور بأن الحياة ليس لها معنى. البساطة تساعدنا على إعادة اكتشاف المعنى من خلال التركيز على ما يهم حقاً: العلاقات، العطاء، التعلم، الإبداع. عندما نتوقف عن الركض وراء المال والمكانة، نجد أنفسنا ننجذب نحو الأنشطة التي تغذي أرواحنا: القراءة، الكتابة، الرسم، البستنة، التطوع. هذه الأنشطة لا تدر دخلاً مباشراً، لكنها تدر السعادة الحقيقية.</p>
+            <p>العيش ببساطة يقلل أيضاً من خطر الإرهاق المهني (Burnout). عندما نضع حدوداً واضحة بين العمل والحياة، ونرفض ثقافة "متاح دائماً"، ونخصص وقتاً للراحة والتأمل، نصبح أكثر إنتاجية وإبداعاً في ساعات العمل الفعلية. الإنتاجية ليست في طول ساعات العمل، بل في جودة التركيز. الشخص البسيط يعرف متى يقول "لا" للطلبات الإضافية، ويحمي وقته بحزم.</p>
+            <p>الامتنان هو جوهر البساطة. الدراسات تظهر أن ممارسة الامتنان اليومي (مثل كتابة ثلاثة أشياء تشكر عليها قبل النوم) تزيد من مستويات السعادة وتقلل من أعراض الاكتئاب بعد 6 أسابيع فقط. عندما نركز على ما لدينا بدلاً من ما ينقصنا، تتحول نظرتنا للحياة جذرياً. البساطة تفتح أعيننا على النعم التي كنا نعتبرها أمراً مسلماً به: صحة جيدة، سقف يؤوينا، طعام على المائدة، شخص يحبنا.</p>
+            <p>باختصار، العيش ببساطة ليس تضحية، بل استثمار في رفاهيتنا. إنه طريق نحو حياة أكثر هدوءاً، صحة، ومعنى. قد يكون التغيير صعباً في البداية، خاصة إذا كنا غارقين في عادات الاستهلاك لسنوات. لكن كل خطوة صغيرة نحو التبسيط هي خطوة نحو حياة أفضل. ابدأ اليوم بإزالة شيء واحد غير ضروري من حياتك، وستشعر بثقل أقل على كتفيك.</p>
+            
+            <h2 style="color:#f59e0b;">الفصل الثالث: خطوات عملية لتبسيط حياتك اليوم</h2>
+            <p>ابدأ بغرفة واحدة. لا تحاول تبسيط حياتك كلها دفعة واحدة. اختر غرفة واحدة، مثل غرفة المعيشة أو غرفة النوم، وابدأ في تنظيمها. أخرج كل شيء منها، ثم أعد فقط الأشياء التي تستخدمها بانتظام أو التي تحبها حقاً. تبرع بالباقي أو قم ببيعه. ستندهش من مقدار المساحة والطاقة التي ستشعر بها بعد الانتهاء. كرر العملية مع بقية الغرف تدريجياً.</p>
+            <p>قم بمراجعة خزانة ملابسك. كم عدد القطع التي ترتديها فعلاً؟ غالباً ما نرتدي 20% من ملابسنا 80% من الوقت. تخلص من الملابس التي لم ترتديها منذ عام، والتي لا تناسبك، أو التي تالفة. احتفظ فقط بالقطع التي تحبها وتشعرك بالثقة. خزانة ملابس أصغر تعني وقتاً أقل في اختيار الملابس صباحاً، وضغطاً أقل، ومظهراً أكثر أناقة (لأن كل قطعة منسقة بعناية).</p>
+            <p>بسّط روتينك الصباحي. بدلاً من تصفح هاتفك فور الاستيقاظ، خذ 5 دقائق للتنفس العميق أو الامتنان. حدد أهم 3 مهام تريد إنجازها اليوم. رتب سريرك فور النهوض (هذا الإنجاز الصغير يمنحك دفعة من الإيجابية). تناول فطوراً صحياً وبسيطاً. استحم بماء فاتر. هذه العادات الصغيرة تجعل بداية يومك أكثر هدوءاً وتركيزاً.</p>
+            <p>قم بتنظيف حياتك الرقمية. احذف التطبيقات التي لا تستخدمها، وألغِ اشتراكك في النشرات الإخبارية غير الضرورية، ونظم ملفات الكمبيوتر في مجلدات، وأغلق الإشعارات لجميع التطبيقات باستثناء الأساسيات. خصص أوقاتاً محددة لتفقد البريد الإلكتروني (مثل 10 صباحاً و2 ظهراً) بدلاً من فتحه كل 5 دقائق. استخدم برامج حظر المواقع لتجنب التشتت أثناء العمل.</p>
+            <p>تعلم أن تقول "لا". نحن غالباً ما نقول "نعم" للطلبات الاجتماعية والمهنية خوفاً من خذلان الآخرين أو تفويت الفرص. لكن كل "نعم" هي "لا" لشيء آخر، غالباً لوقتك وراحتك. قبل أن توافق على أي التزام، اسأل نفسك: هل هذا يخدم أهدافي وقيمي؟ هل لدي الطاقة والوقت حقاً؟ إذا لم يكن الجواب "نعم" بحماس، فقل "لا" بلطف. ستندهش من أن الناس يحترمون حدودك عندما تكون واضحاً.</p>
+            <p>بسّط وجباتك. لا تحتاج إلى طهي وجبات معقدة كل يوم. اختر 5-10 وصفات بسيطة وصحية تتقنها، وكررها أسبوعياً. قم بتحضير المكونات مسبقاً (تقطيع الخضار، طهي الحبوب) في عطلة نهاية الأسبوع. استخدم قدر الطهي البطيء (slow cooker) لطهي وجبات كاملة دون عناء. تناول وجبات بسيطة مثل السلطة والشوربة والساندويتشات. الأكل الصحي لا يعني الأكل المعقد.</p>
+            <p>قلل من مصادر القرار. قرارات كثيرة تستهلك طاقتنا العقلية. يمكنك تبسيط حياتك بتقليل عدد القرارات اليومية: ارتدِ لباساً موحداً (مثل ستيف جوبز)، تناول نفس نوع الإفطار يومياً، حدد روتيناً ثابتاً للتمارين، قم بجدولة أسبوعية للمهام المتكررة. عندما تقلل من القرارات الصغيرة، تتوفر طاقتك للقرارات الكبيرة والمهمة.</p>
+            <p>مارس العزلة الإيجابية. خصص 30 دقيقة يومياً للجلوس بمفردك دون أي مشتتات (بدون هاتف، تلفاز، كتاب، موسيقى). فقط اجلس وتأمل في أنفاسك أو في أفكارك. هذا التدريب يبني قدرتك على التركيز والهدوء الداخلي. ستلاحظ أنك تصبح أقل تفاعلاً مع المحفزات الخارجية، وأكثر قدرة على ملاحظة مشاعرك دون أن تنقاد إليها. هذه هي البساطة العقلية.</p>
+            <p>أخيراً، تذكر أن البساطة هي رحلة، وليست وجهة. لا تكن كمالياً. بعض الأيام ستكون فوضوية، وبعضها ستكون منظمة. المهم أن تستمر في المحاولة، وأن تكون لطيفاً مع نفسك. احتفل بكل خطوة صغيرة نحو التبسيط. مع الوقت، ستصبح البساطة عادة طبيعية، وستشعر بخفة وحرية لم تكن تتخيلها. أنت تستحق حياة بسيطة وجميلة.</p>
+            
+            <h2 style="color:#f59e0b;">الفصل الرابع: لماذا أنشأنا هذا الموقع؟ (رسالتنا ورؤيتنا)</h2>
+            <p>أنشأنا موقع "حياتنا ببساطة" لأننا نؤمن بأن كل إنسان يستطيع أن يعيش حياة أكثر هدوءاً ومعنى، بغض النظر عن ظروفه المادية أو الاجتماعية. نحن لسنا خبراء أو فلاسفة، نحن بشر عاديون خضنا تجاربنا الخاصة مع التعقيد، واكتشفنا أن التبسيط هو المفتاح للسعادة الحقيقية. أردنا أن نشارك هذه الرحلة مع الآخرين، وأن نخلق مجتمعاً داعماً للأشخاص الذين يتطلعون إلى تغيير حياتهم نحو الأفضل.</p>
+            <p>في زخم الحياة العصرية، حيث الضغوطات لا تنتهي، والإعلانات تغرقنا برسائل "أنت لست كافياً"، نشعر بالضياع والاستنزاف. قررنا أن نقف ضد هذه الثقافة السامة، وأن نقدم بديلاً: ثقافة البساطة، القناعة، والوعي. هذا الموقع هو ملاذ آمن لمن يريد التوقف قليلاً، والتنفس بعمق، وإعادة تقييم أولوياته. إنه مساحة خالية من الأحكام، نرحب فيها بكل من يشعر بالرغبة في التغيير.</p>
+            <p>نحن نقدم محتوى متنوعاً: مقالات عن التبسيط المالي، نصائح لتنظيم المنزل، تأملات في الحياة، قصص ملهمة من أشخاص بسطوا حياتهم، وأدوات عملية لتتبع التقدم. كل هذا مجاني تماماً، لأننا نعتقد أن المعرفة التي تحسن حياة الناس يجب ألا تكون محصورة خلف جدران مالية. هدفنا هو الوصول إلى أكبر عدد ممكن من الناس، ومساعدتهم على استعادة السيطرة على حياتهم.</p>
+            <p>من خلال هذا الموقع، نريد أيضاً أن نبني مجتمعاً من الممارسين. يمكنك مشاركة تجاربك، أسئلتك، وإنجازاتك مع الآخرين من خلال قسم التعليقات أو عبر وسائل التواصل الاجتماعي الخاصة بنا. نحن نؤمن بأن التغيير الدائم يحدث عندما نكون محاطين بأشخاص يدعموننا ويشجعوننا. لا تتردد في التواصل معنا إذا كنت بحاجة إلى مساعدة أو تريد فقط أن تشارك قصتك.</p>
+            <p>نحن ندرك أن التبسيط قد يبدو مخيفاً في البداية، خاصة إذا كنت معتاداً على نمط حياة معين. لهذا السبب، نقدم خطوات صغيرة قابلة للتنفيذ، وليس تعليمات قاسية. تذكر أن البساطة ليست سباقاً، وأنه لا توجد طريقة "صحيحة" أو "خاطئة" لممارستها. المهم أن تبدأ، وأن تتحلى بالصبر مع نفسك. التغيير الحقيقي يستغرق وقتاً، لكن كل خطوة صغيرة تقربك من الحرية.</p>
+            <p>نحن نؤمن بأن الحياة القصيرة جداً لتُعاش في سباق محموم. نحن هنا لتذكيرك بأنه يمكنك الخروج من دائرة الاستهلاك التي لا تنتهي، وأنك لست وحدك في هذا الشعور. معاً، يمكننا خلق عالم أكثر بساطة، وعياً، وتعاطفاً. شكراً لكونك جزءاً من هذه الرحلة. نتمنى أن تجد في هذا الموقع ما يلهمك ويقودك نحو حياة أكثر هدوءاً ومعنى.</p>
+            <p>هذا الموقع هو نتاج حب وشغف. نعمل عليه في أوقات فراغنا، ونطمح إلى تطويره باستمرار بناءً على ملاحظاتكم. إذا كانت لديك اقتراحات لمواضيع جديدة، أو تريد المشاركة بكتابة مقال ضيف، فلا تتردد في الاتصال بنا. صوتك مهم، ونحن نتعلم منك بقدر ما نعلمك. معاً، نجعل العالم أبسط قليلاً، يوماً بعد يوم.</p>
+            <p>ختاماً، تذكر أنك لست بحاجة إلى شراء أي شيء لتصبح أكثر بساطة. كل ما تحتاجه موجود بالفعل بداخلك: الرغبة في التغيير، والوعي، والشجاعة لاتخاذ الخطوة الأولى. نحن هنا فقط لتذكيرك بذلك، ولتقديم بعض الأدوات التي قد تساعدك في رحلتك. ابدأ اليوم، ولو بخطوة واحدة صغيرة، وسترى كيف ستتحول حياتك تدريجياً إلى شيء أكثر جمالاً وهدوءاً.</p>
+            <p>نحن ممتنون لوجودك معنا. نتمنى لك حياة مليئة بالبساطة، الحب، والسلام الداخلي. لا تنسَ أن تبتسم، فابتسامتك تجعل العالم مكاناً أفضل. ومع السلامة، وإلى اللقاء في رحلتك نحو حياة أبسط وأجمل.</p>
+        </div>
+    </div>
+</div>
+
+<!-- صفحة تواصل -->
+<div id="contactPage" class="page">
+    <div class="container">
+        <div class="hero"><h1>📞 تواصل معنا</h1><p>نحن هنا لخدمتك</p></div>
+        <div class="contact-section"><p><i class="fas fa-phone"></i> +20 155 2405 972</p><p><i class="fas fa-envelope"></i> info@hayatona.com</p><div class="contact-links" style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;"><a href="https://www.facebook.com/share/1Gwbk4rq5i/" target="_blank" class="fb-link" style="background:#1877f2;color:white;padding:10px 25px;border-radius:40px;">فيسبوك 1</a><a href="https://www.facebook.com/share/18HNQSE97v/" target="_blank" class="fb-link">فيسبوك 2</a><a href="https://wa.me/201552405972" target="_blank" class="btn-primary">واتساب</a></div></div>
+    </div>
+</div>
+
+<!-- لوحة التحكم (تسجيل الدخول) -->
+<div id="loginOverlay" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);display:none;justify-content:center;align-items:center;z-index:2000;"><div style="background:white;padding:40px;border-radius:50px;width:90%;max-width:400px;text-align:center;"><h2>لوحة التحكم</h2><input type="password" id="adminPassword" placeholder="كلمة السر" style="width:100%;padding:12px;margin:15px 0;"><button onclick="checkAdminLogin()" class="btn-primary">دخول</button><button onclick="closeAdminLogin()">إلغاء</button><div id="loginError" style="color:red;"></div></div></div>
+
+<div id="adminPanel" class="admin-panel">
+    <div class="admin-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;"><h2>لوحة التحكم</h2><div style="background:#fff7ed;padding:8px 20px;border-radius:40px;"><i class="fas fa-user-shield"></i> مسؤول: محمد صبحي الهواري</div><button class="btn-primary" onclick="closeAdminPanel()">العودة</button></div>
+    <div class="stats-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-bottom:20px;"><div class="stat-card-admin"><div class="number" id="totalMedia">0</div><p>إجمالي الميديا</p></div></div>
+    <div class="admin-section"><h3>رفع ميديا جديدة</h3><div class="upload-area" onclick="document.getElementById('mediaInput').click()"><i class="fas fa-cloud-upload-alt"></i> اضغط لاختيار ملف<input type="file" id="mediaInput" accept="video/*,image/*,audio/*" style="display:none" onchange="uploadMedia(this)"></div>
+        <div style="margin-top:15px;"><label>نوع الميديا:</label><select id="mediaType"><option value="video">فيديو</option><option value="image">صورة</option><option value="music">موسيقى</option></select>
+        <label>نص يظهر فوق الميديا (للفيديو فقط):</label><input type="text" id="mediaText" placeholder="اكتب كلمات تظهر على الفيديو"></div>
+    </div>
+    <div class="admin-section"><h3>الميديا المحفوظة</h3><div id="adminMediaList" class="media-grid"></div></div>
+    <div class="admin-section"><h3>نصائح اليوم</h3><input type="text" id="tipsInput" placeholder="نصيحة جديدة"><button class="btn-primary" onclick="addTips()">إضافة نصيحة</button><div id="tipsList"></div></div>
+    <div class="admin-section"><h3>إضافة رابط مخصص</h3><div><input type="text" id="linkName" placeholder="اسم الرابط"><input type="url" id="linkUrl" placeholder="الرابط"><button class="btn-primary" onclick="addCustomLink()">إضافة</button></div><div id="adminLinksList"></div></div>
+</div>
+
+<div class="footer"><p>© 2026 حياتنا ببساطة – VIP | بإدارة محمد صبحي الهواري</p></div>
+
+<script>
+    let mediaItems = [], tips = [], customLinks = [];
+    function loadData() {
+        mediaItems = JSON.parse(localStorage.getItem('hayatona_media') || '[]');
+        tips = JSON.parse(localStorage.getItem('hayatona_tips') || '[]');
+        customLinks = JSON.parse(localStorage.getItem('hayatona_customLinks') || '[]');
+        if (tips.length === 0) tips.push({ text: "السعادة الحقيقية لا تأتي من كثرة الممتلكات", date: new Date().toLocaleDateString('ar-EG'), id: Date.now() });
+        saveAll(); displayAll();
+    }
+    function saveAll() {
+        localStorage.setItem('hayatona_media', JSON.stringify(mediaItems));
+        localStorage.setItem('hayatona_tips', JSON.stringify(tips));
+        localStorage.setItem('hayatona_customLinks', JSON.stringify(customLinks));
+    }
+    function displayAll() {
+        displayMediaGallery('all'); displayAdminMedia(); displayTips(); displayCustomLinks(); updateStats(); setRandomTip();
+    }
+    function updateStats() { document.getElementById('totalMedia').innerText = mediaItems.length; }
+    function uploadMedia(input) {
+        const file = input.files[0]; if (!file) return;
+        const type = document.getElementById('mediaType').value;
+        const text = document.getElementById('mediaText').value;
+        let fileType = '';
+        if (file.type.startsWith('video/')) fileType = 'video';
+        else if (file.type.startsWith('image/')) fileType = 'image';
+        else if (file.type.startsWith('audio/')) fileType = 'music';
+        else return alert('نوع الملف غير مدعوم');
+        if (fileType !== type) return alert(`نوع الملف لا يتوافق مع الاختيار (${type})`);
+        const reader = new FileReader();
+        reader.onload = e => {
+            mediaItems.push({ id: Date.now()+Math.random(), type: type, url: e.target.result, name: file.name, text: text, date: new Date().toLocaleString() });
+            saveAll(); displayAll(); input.value = ''; document.getElementById('mediaText').value = ''; playSuccessSound();
+        };
+        reader.readAsDataURL(file);
+    }
+    function displayMediaGallery(cat) {
+        const container = document.getElementById('mediaGallery'); if (!container) return;
+        let filtered = (cat === 'all') ? mediaItems : mediaItems.filter(m => m.type === cat);
+        if (filtered.length === 0) { container.innerHTML = '<p style="text-align:center;">لا توجد ميديا</p>'; return; }
+        container.innerHTML = filtered.map(m => {
+            let content = '';
+            if (m.type === 'video') content = `<video controls class="media-preview" src="${m.url}"></video>${m.text ? `<div class="media-text-overlay">📝 ${m.text}</div>` : ''}`;
+            else if (m.type === 'image') content = `<img class="media-preview" src="${m.url}" onclick="window.open('${m.url}')">`;
+            else content = `<audio controls class="media-preview" style="width:100%;" src="${m.url}"></audio>`;
+            return `<div class="media-card">${content}<div class="media-info"><p>${m.name}</p></div></div>`;
+        }).join('');
+    }
+    function displayAdminMedia() {
+        const container = document.getElementById('adminMediaList'); if (!container) return;
+        if (mediaItems.length === 0) { container.innerHTML = '<p>لا توجد ميديا</p>'; return; }
+        container.innerHTML = mediaItems.map((m, idx) => `<div class="media-card">${m.type === 'video' ? `<video controls class="media-preview" src="${m.url}"></video>` : (m.type === 'image' ? `<img class="media-preview" src="${m.url}">` : `<audio controls src="${m.url}" style="width:100%;"></audio>`)}<div class="media-info"><p>${m.name}</p><p>النوع: ${m.type}</p>${m.text ? `<p>نص: ${m.text}</p>` : ''}<button class="delete-media" onclick="deleteMedia(${idx})">حذف</button></div></div>`).join('');
+    }
+    function deleteMedia(idx) { if(confirm('حذف؟')){ mediaItems.splice(idx,1); saveAll(); displayAll(); playSuccessSound(); } }
+    function addTips() { let text = document.getElementById('tipsInput').value.trim(); if(!text) return; tips.push({ text, date: new Date().toLocaleDateString('ar-EG'), id: Date.now() }); saveAll(); displayTips(); setRandomTip(); document.getElementById('tipsInput').value = ''; playSuccessSound(); }
+    function deleteTip(id) { tips = tips.filter(t=>t.id!==id); saveAll(); displayTips(); setRandomTip(); playSuccessSound(); }
+    function displayTips() { let c=document.getElementById('tipsList'); if(!c) return; c.innerHTML = tips.map(t=>`<div style="border-right:3px solid #fbbf24; margin-bottom:10px; padding:10px;">${t.text}<br><small>${t.date}</small> <button class="btn-delete" onclick="deleteTip(${t.id})">حذف</button></div>`).join(''); }
+    function setRandomTip() { if(tips.length) document.getElementById('tipsText').innerText = tips[Math.floor(Math.random()*tips.length)].text; }
+    function addCustomLink() { let name=document.getElementById('linkName').value.trim(), url=document.getElementById('linkUrl').value.trim(); if(!name||!url) return; if(!url.startsWith('http')) url='https://'+url; customLinks.push({name,url,id:Date.now()}); saveAll(); displayCustomLinks(); document.getElementById('linkName').value=''; document.getElementById('linkUrl').value=''; playSuccessSound(); }
+    function deleteCustomLink(id) { customLinks=customLinks.filter(l=>l.id!==id); saveAll(); displayCustomLinks(); playSuccessSound(); }
+    function displayCustomLinks() { let adminDiv=document.getElementById('adminLinksList'); if(adminDiv) adminDiv.innerHTML = customLinks.map(l=>`<div style="display:flex; justify-content:space-between; margin-bottom:8px;"><span>${l.name}</span><button class="btn-delete" onclick="deleteCustomLink(${l.id})">حذف</button></div>`).join(''); let pubDiv=document.getElementById('publicLinksContainer'); if(pubDiv) pubDiv.innerHTML = customLinks.map(l=>`<a href="${l.url}" target="_blank" style="background:#0f766e; color:white; padding:8px 20px; border-radius:40px; text-decoration:none;">${l.name}</a>`).join(''); }
+    function initSettings() {
+        const gear=document.getElementById('settingsGear'), overlay=document.getElementById('settingsOverlay'), panel=document.getElementById('settingsPanel');
+        gear.onclick=()=>{ panel.style.display='block'; overlay.style.display='block'; };
+        window.closeSettings=()=>{ panel.style.display='none'; overlay.style.display='none'; };
+        overlay.onclick=closeSettings;
+        const darkBtn=document.getElementById('darkModeToggle');
+        if(localStorage.getItem('darkMode')==='true') document.body.classList.add('dark-mode');
+        darkBtn.onclick=()=>{ document.body.classList.toggle('dark-mode'); localStorage.setItem('darkMode',document.body.classList.contains('dark-mode')); };
+        let currentFont=parseInt(localStorage.getItem('fontSize')||'16');
+        document.body.style.fontSize=currentFont+'px';
+        document.getElementById('fontMinus').onclick=()=>{ currentFont=Math.max(12,currentFont-2); document.body.style.fontSize=currentFont+'px'; localStorage.setItem('fontSize',currentFont); };
+        document.getElementById('fontPlus').onclick=()=>{ currentFont=Math.min(24,currentFont+2); document.body.style.fontSize=currentFont+'px'; localStorage.setItem('fontSize',currentFont); };
+    }
+    function playClickSound(){ try{ let ctx=new (window.AudioContext||webkitAudioContext)(); let o=ctx.createOscillator(); o.frequency.value=800; o.type='sine'; let g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(0.2,0); g.gain.exponentialRampToValueAtTime(0.01,0.1); o.start(); o.stop(0.1); }catch(e){} }
+    function playSuccessSound(){ try{ let ctx=new (window.AudioContext||webkitAudioContext)(); [600,750,900].forEach((f,i)=>setTimeout(()=>{let o=ctx.createOscillator(); o.frequency.value=f; o.type='sine'; let g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(0.15,0); g.gain.exponentialRampToValueAtTime(0.01,0.1); o.start(); o.stop(0.1);},i*100)); }catch(e){} }
+    function playSoundAndAlert(msg){ playClickSound(); setTimeout(()=>alert(msg),50); }
+    function navigateTo(page){ playClickSound(); document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(page+'Page').classList.add('active'); }
+    const ADMIN_PASSWORD="admin123";
+    function showAdminLogin(){ document.getElementById('loginOverlay').style.display='flex'; }
+    function closeAdminLogin(){ document.getElementById('loginOverlay').style.display='none'; }
+    function checkAdminLogin(){ let pwd=document.getElementById('adminPassword').value; if(pwd===ADMIN_PASSWORD){ playSuccessSound(); document.getElementById('loginOverlay').style.display='none'; document.getElementById('homePage').classList.remove('active'); document.getElementById('adminPanel').style.display='block'; loadData(); }else{ document.getElementById('loginError').innerText='كلمة سر خاطئة'; playClickSound(); } }
+    function closeAdminPanel(){ playClickSound(); document.getElementById('adminPanel').style.display='none'; document.getElementById('homePage').classList.add('active'); }
+    document.querySelectorAll('.cat-btn').forEach(btn=>{ btn.addEventListener('click',()=>{ document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); displayMediaGallery(btn.dataset.cat); }); });
+    navigateTo('home'); loadData(); initSettings();
+    if(!sessionStorage.getItem('guest_registered')) sessionStorage.setItem('guest_registered','true');
+</script>
+</body>
+</html>
